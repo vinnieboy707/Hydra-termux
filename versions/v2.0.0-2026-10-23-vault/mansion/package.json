@@ -14,9 +14,9 @@
     "cheerio": "^1.0.0",
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",
-    "express": "^4.21.0",
+    "express": "^4.22.3",
     "google-auth-library": "^11.0.2",
-    "sqlite3": "^5.1.7",
+    "sqlite3": "^6.0.1",
     "string-similarity": "^4.0.4"
   },
   "devDependencies": {
