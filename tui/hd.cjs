@@ -1,3 +1,4 @@
+// PURPOSE: Hd module or file in Hydra-termux.
 'use strict';
 // High-resolution terminal graphics for the dashboard: braille charts (2×4 dots per character, so a 40×8 chart has
 // 80×32 points), truecolor gradients, eighth-block gauges, half-block heatmaps (two rows per line) and route

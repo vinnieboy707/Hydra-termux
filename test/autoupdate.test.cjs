@@ -1,3 +1,4 @@
+// PURPOSE: Test file that checks autoupdate.test for Hydra-termux.
 'use strict';
 // Automatic updates: installed on the phone when a newer release is published, never while a trade is in flight,
 // never twice for the same version, never on the cloud engine, off when you say so; the installer runs from a private

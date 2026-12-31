@@ -1,3 +1,4 @@
+// PURPOSE: Test file that checks gas.test for Hydra-termux.
 'use strict';
 // The gas specialist: per route type (lender + pool kinds) from measured shadow gas, the executor's sends left and
 // top-up, spikes. Real counterpart: the gas it learns is eth_estimateGas of the exact transaction on Arbitrum One

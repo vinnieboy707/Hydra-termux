@@ -1,3 +1,4 @@
+# PURPOSE: GitHub Actions workflow that runs ci.
 name: CI
 
 # Continuous integration for the chronos-console engine (repo root).

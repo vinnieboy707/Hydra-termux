@@ -1,3 +1,4 @@
+// PURPOSE: Engine -> database sync, accepted only from devices you approved (see auth.ts). Only the allowlisted columns of the.
 import { authentic, out, service } from './auth.ts';
 
 // Engine -> database sync, accepted only from devices you approved (see auth.ts). Only the allowlisted columns of the
@@ -30,36 +31,46 @@ Deno.serve(async (req) => {
   const a = await authentic(req);
   if (a instanceof Response) return a;
   const raw = a.raw;
-  let body: any;
-  try { body = JSON.parse(raw); } catch { return out(400, { error: 'bad json' }); }
-  const spec = TABLES[body?.table];
+  let body: Record<string, unknown>;
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return out(400, { error: 'bad json' });
+    body = parsed as Record<string, unknown>;
+  } catch { return out(400, { error: 'bad json' }); }
+  const table = typeof body.table === 'string' ? body.table : '';
+  const spec = TABLES[table];
   if (!spec) return out(400, { error: 'unknown table' });
   if (!Array.isArray(body.rows) || body.rows.length === 0 || body.rows.length > 500) return out(400, { error: 'rows 1..500' });
-  const rows = body.rows.map((r: Record<string, unknown>) => Object.fromEntries(spec.cols.filter((c) => r[c] !== undefined).map((c) => [c, r[c]])));
-  if (body.table === 'reports' && rows.some((r: any) => !['daily-report', 'alert', 'build-request', 'audit'].includes(r.kind) || typeof r.title !== 'string' || r.title.length > 200)) return out(400, { error: 'bad report' });
-  if (body.table === 'route_stats') {
-    if (rows.some((r: any) => !KILLERS.includes(r.killer) || typeof r.route_key !== 'string' || !Number.isFinite(r.net_usd))) return out(400, { error: 'bad route_stats row' });
+  const rows: Record<string, unknown>[] = [];
+  for (const rawRow of body.rows as unknown[]) {
+    if (!rawRow || typeof rawRow !== 'object' || Array.isArray(rawRow)) return out(400, { error: 'each row must be an object' });
+    const r = rawRow as Record<string, unknown>;
+    rows.push(Object.fromEntries(spec.cols.filter((c) => r[c] !== undefined).map((c) => [c, r[c]])));
+  }
+  if (table === 'reports' && rows.some((r) => !['daily-report', 'alert', 'build-request', 'audit'].includes(String(r.kind)) || typeof r.title !== 'string' || r.title.length > 200)) return out(400, { error: 'bad report' });
+  if (table === 'route_stats') {
+    if (rows.some((r) => !KILLERS.includes(String(r.killer)) || typeof r.route_key !== 'string' || !Number.isFinite(r.net_usd))) return out(400, { error: 'bad route_stats row' });
     for (const r of rows) r.device = a.device;
   }
-  if (body.table === 'chain_trades') {
-    if (rows.some((r: any) => typeof r.tx_hash !== 'string' || !/^0x[0-9a-f]{64}$/.test(r.tx_hash) || !ADDR.test(r.contract) || typeof r.lender !== 'string' || typeof r.success !== 'boolean' || !Number.isInteger(r.legs) || r.legs < 0 || r.legs > 30 || (r.venues !== undefined && (!Array.isArray(r.venues) || r.venues.length > 40)))) return out(400, { error: 'bad chain_trades row' });
+  if (table === 'chain_trades') {
+    if (rows.some((r) => typeof r.tx_hash !== 'string' || !/^0x[0-9a-f]{64}$/.test(r.tx_hash) || typeof r.contract !== 'string' || !ADDR.test(r.contract) || typeof r.lender !== 'string' || typeof r.success !== 'boolean' || typeof r.legs !== 'number' || !Number.isInteger(r.legs) || r.legs < 0 || r.legs > 30 || (r.venues !== undefined && (!Array.isArray(r.venues) || r.venues.length > 40)))) return out(400, { error: 'bad chain_trades row' });
     for (const r of rows) r.device = a.device;
   }
-  if (body.table === 'pool_moves') {
-    if (rows.length > 20 || rows.some((r: any) => !Number.isInteger(r.block) || r.block <= 0 || !Array.isArray(r.pools) || r.pools.length < 1 || r.pools.length > 500 || r.pools.some((x: unknown) => typeof x !== 'string' || !ADDR.test(x)))) return out(400, { error: 'bad pool_moves row' });
+  if (table === 'pool_moves') {
+    if (rows.length > 20 || rows.some((r) => typeof r.block !== 'number' || !Number.isInteger(r.block) || r.block <= 0 || !Array.isArray(r.pools) || r.pools.length < 1 || r.pools.length > 500 || r.pools.some((x: unknown) => typeof x !== 'string' || !ADDR.test(x)))) return out(400, { error: 'bad pool_moves row' });
     for (const r of rows) r.device = a.device;
   }
-  if (body.table === 'approvals' && rows.some((r: any) => typeof r.ref !== 'string' || !/^[0-9a-f]{32}$/.test(r.ref))) return out(400, { error: 'bad ref' });
+  if (table === 'approvals' && rows.some((r) => typeof r.ref !== 'string' || !/^[0-9a-f]{32}$/.test(r.ref))) return out(400, { error: 'bad ref' });
   const db = service();
   const q = spec.conflict
-    ? db.from(body.table).upsert(rows, { onConflict: spec.conflict, ignoreDuplicates: !!spec.ignoreDuplicates })
-    : db.from(body.table).insert(rows);
+    ? db.from(table).upsert(rows, { onConflict: spec.conflict, ignoreDuplicates: !!spec.ignoreDuplicates })
+    : db.from(table).insert(rows);
   const { error } = await q;
   if (error) return out(422, { error: error.message });
   // the price-move relay: every engine listening on Realtime topic chronos-pool-moves gets the moved pools at once
-  if (body.table === 'pool_moves') {
+  if (table === 'pool_moves') {
     const base = Deno.env.get('SUPABASE_URL')!, key = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
-    const messages = rows.map((r: any) => ({ topic: 'chronos-pool-moves', event: 'moves', payload: { block: r.block, pools: r.pools, at: new Date().toISOString() }, private: false }));
+    const messages = rows.map((r) => ({ topic: 'chronos-pool-moves', event: 'moves', payload: { block: r.block, pools: r.pools, at: new Date().toISOString() }, private: false }));
     const b = await fetch(`${base}/realtime/v1/api/broadcast`, { method: 'POST', headers: { apikey: key, authorization: `Bearer ${key}`, 'content-type': 'application/json' }, body: JSON.stringify({ messages }) }).catch(() => null);
     return out(200, { ok: true, written: rows.length, broadcast: !!(b && b.ok) });
   }

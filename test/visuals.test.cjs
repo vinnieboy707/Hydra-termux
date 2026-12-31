@@ -1,3 +1,4 @@
+// PURPOSE: Test file that checks visuals.test for Hydra-termux.
 'use strict';
 // The Visuals tab shows real on-chain data only (P0): nothing before the first real scan; every screen names its
 // Arbitrum One block and age; old data is marked STALE; every number it prints is one the engine measured; and no

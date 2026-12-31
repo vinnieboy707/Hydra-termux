@@ -1,3 +1,4 @@
+// PURPOSE: Ansi module or file in Hydra-termux.
 'use strict';
 // Minimal ANSI toolkit: colour (truecolor with 256-colour fallback), width-safe truncation and padding.
 const ESC = '\x1b[';

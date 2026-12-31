@@ -1,3 +1,4 @@
+// PURPOSE: Test file that checks batch.test for Hydra-termux.
 'use strict';
 // Batching + block pinning against a local chain. Proves: one scan = one block, batched requests return exactly what
 // single calls return, reverts are failures (never numbers), and a broken batch falls back at the same block.

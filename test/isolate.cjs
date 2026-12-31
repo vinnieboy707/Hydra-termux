@@ -1,3 +1,4 @@
+// PURPOSE: Test file that checks isolate for Hydra-termux.
 'use strict';
 // Loaded before every test file: tests never reach your real portal or release service, and never touch this
 // machine's own device key. A test that needs those points them at its own local stand-in.

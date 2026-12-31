@@ -1,3 +1,4 @@
+// PURPOSE: Test file that checks devchain for Hydra-termux.
 'use strict';
 // TEST TOOL: starts a local chain (chain id 42161) with mock Aave/Uniswap contracts so the console can be exercised
 // end to end without mainnet. Writes a throwaway .env + venues file. Everything it produces is synthetic test data.

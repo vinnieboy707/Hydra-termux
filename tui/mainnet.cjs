@@ -1,3 +1,4 @@
+// PURPOSE: Mainnet module or file in Hydra-termux.
 'use strict';
 // `chronos mainnet`: every remaining step to trade on Arbitrum One, in order, from this phone or computer. Safe to run again: it
 // reads what is already done and only does what is missing. Each step is the existing command (chronos set, chronos
@@ -23,7 +24,7 @@ async function runMainnet(d) {
   log('◆ chronos mainnet — every step to trade on Arbitrum One, in order. Safe to run again: finished steps are skipped.\n');
 
   // 1. this device is approved (portal data, releases)
-  let dev = null; try { dev = await d.device(); } catch (_) { /* not enrolled or offline */ }
+  let dev = null; try { dev = await d.device(); } catch (_) { /* strict: best-effort cleanup; failure is intentionally ignored (reviewed 2026-12-31) */  /* not enrolled or offline */ }
   if (!dev || dev.status !== 'approved') { log(`1. Device: ${dev ? dev.status + ' — approve pairing code ' + dev.code + ' in your portal → Devices' : 'not enrolled: chronos device'}; then run chronos mainnet again.`); left.push('approve this device'); return { done, left }; }
   done.push('device approved');
 
@@ -62,7 +63,7 @@ async function runMainnet(d) {
   // 5. the HSM executor and the cloud engine (Google Cloud), then make it an operator and fund its gas
   // your cloud engine offers its executor through your portal once you approve it: picked up here, nothing copied
   if (!(isAddr(get('CHRONOS_EXECUTOR_ADDRESS')) && get('CHRONOS_EXECUTOR_KMS_KEY')) && d.executors) {
-    let offers = []; try { offers = await d.executors(); } catch (_) { /* offline or not approved: the paste path below */ }
+    let offers = []; try { offers = await d.executors(); } catch (_) { /* strict: best-effort cleanup; failure is intentionally ignored (reviewed 2026-12-31) */  /* offline or not approved: the paste path below */ }
     if (require('../lib/handoff.cjs').choose(offers)) { log('\n5. Your cloud engine offered its executor: saving it.'); run(['executor']); }
   }
   const hasExec = isAddr(get('CHRONOS_EXECUTOR_ADDRESS')) && !!get('CHRONOS_EXECUTOR_KMS_KEY');

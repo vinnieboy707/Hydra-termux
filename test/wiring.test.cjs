@@ -1,3 +1,4 @@
+// PURPOSE: Test file that checks wiring.test for Hydra-termux.
 'use strict';
 // No component without an input or an output: every module is used by something and provides something; every
 // command in the help has a handler and every handler is in the help (or is a named alias / internal entry point);

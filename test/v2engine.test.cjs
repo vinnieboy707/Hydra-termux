@@ -1,3 +1,4 @@
+// PURPOSE: Test file that checks v2engine.test for Hydra-termux.
 'use strict';
 // The engine drives contract v2 end to end on a local chain with the real ChronosFlashArbV2 bytecode
 // (contracts/v2) and the stand-ins in test/fixtures/v2 (each paired with its real counterpart in counterparts.json):

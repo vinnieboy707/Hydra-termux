@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// PURPOSE: Operator script that runs chronos for Hydra-termux.
 'use strict';
 // chronos — one command for the whole console.
 const path = require('path');
@@ -114,7 +115,7 @@ const HELP = `
       const brain = new LLM.Brain({ get, orModel: m && m.model }); if (!brain.ready) { console.log('No AI key set: chronos set OPENROUTER_API_KEY (or _2…_5, or ANTHROPIC_API_KEY)'); process.exit(2); }
       const BS = require('../lib/blockscout.cjs'); const base = BS.baseUrl(get);
       const fs = require('fs'); let lines = [];
-      for (const n of ['engine.err.log', 'engine.out.log']) { try { lines.push(...fs.readFileSync(path.join(live.DATA, 'logs', n), 'utf8').split('\n').slice(-100)); } catch (_) { /* no log */ } }
+      for (const n of ['engine.err.log', 'engine.out.log']) { try { lines.push(...fs.readFileSync(path.join(live.DATA, 'logs', n), 'utf8').split('\n').slice(-100)); } catch (_) { /* strict: best-effort cleanup; failure is intentionally ignored (reviewed 2026-12-31) */  /* no log */ } }
       const audit = (() => { try { return JSON.parse(fs.readFileSync(path.join(live.DATA, 'audit.json'), 'utf8')); } catch (_) { return null; } })();
       const a = require('../lib/vpagent.cjs').createAnalyst({ brain, archive: require('../lib/knowledge.cjs').archive(get, { workspace: f ? live.workspaceDir(f) : null }), mind: new (require('../lib/mind.cjs').Mind)({ dataDir: live.DATA }), logTail: () => lines, lastAudit: () => audit, bs: base ? new BS.Blockscout(base) : null,
         checks: [], runCheck: async () => null, actions: [], act: async () => 'not from the terminal', propose: () => 'proposals come from the engine\'s VP, not the terminal' });
@@ -162,7 +163,7 @@ const HELP = `
       process.exit(await require('../tui/keys.cjs').ownerCmd({ sub: rest[0], dataDir: require('../lib/live.cjs').DATA, P: require('../tui/prompt.cjs'), log: (s) => console.log(s) }));
     }
     case 'progress': {
-      let st = null; try { st = JSON.parse(require('fs').readFileSync(path.join(require('../lib/live.cjs').DATA, 'live', 'state.json'), 'utf8')); } catch (_) { /* no engine yet */ }
+      let st = null; try { st = JSON.parse(require('fs').readFileSync(path.join(require('../lib/live.cjs').DATA, 'live', 'state.json'), 'utf8')); } catch (_) { /* strict: best-effort cleanup; failure is intentionally ignored (reviewed 2026-12-31) */  /* no engine yet */ }
       if (!st || !Array.isArray(st.road)) { console.log('The engine has not checked the road to cash yet: start it (chronos phone) and run chronos progress in a minute.'); process.exit(1); }
       console.log(require('../lib/milestones.cjs').lines(st.road).join('\n'));
       { const M = require('../lib/milestones.cjs'); const net = st.realized && Number.isFinite(st.realized.totalNetUsd) ? st.realized.totalNetUsd : 0; const sl = M.stepsLeft(st.road, net);

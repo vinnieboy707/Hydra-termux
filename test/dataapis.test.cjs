@@ -1,3 +1,4 @@
+// PURPOSE: Test file that checks dataapis.test for Hydra-termux.
 'use strict';
 // 1inch and Etherscan API keys (2.9.13): set at a hidden prompt with chronos set, checked live, never saved when the
 // service refuses them, saved as "not verified" when there is no connection. The services are played by fakeFetch

@@ -1,3 +1,4 @@
+// PURPOSE: Test file that checks sync.test for Hydra-termux.
 'use strict';
 // Engine to portal sync: device-signed requests, offline queue, retries, and only allowlisted fields leave the device.
 const test = require('node:test');

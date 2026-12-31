@@ -1,3 +1,4 @@
+// PURPOSE: Test file that checks chain.test for Hydra-termux.
 'use strict';
 // Exercises lib/chain.cjs (the real ethers code the scanner uses on mainnet) against mock contracts on a local chain,
 // then feeds those REAL ethers quotes through runScan end to end. Proves the wiring; says nothing about mainnet prices.

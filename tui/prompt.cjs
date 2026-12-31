@@ -1,3 +1,4 @@
+// PURPOSE: Prompt module or file in Hydra-termux.
 'use strict';
 // Small interactive prompts for the setup screens: arrow-key menus, masked secret entry, validated input.
 // Secrets are never echoed: each character shows as •, and only the last 4 characters are confirmed back.

@@ -1,3 +1,4 @@
+// PURPOSE: Test file that checks chainsignals.test for Hydra-termux.
 'use strict';
 // Chain signals: groups, verdicts and the route prior, checked on two real Arbitrum One transactions of one competitor
 // (0xD315…5a5D, read on Blockscout 2026-11-25) plus hand-made rows, labelled below. Real counterpart: the rows come from

@@ -11,7 +11,7 @@
     "doctor": "node bin/chronos.cjs doctor",
     "scan": "node bin/chronos.cjs scan",
     "measure": "node bin/chronos.cjs measure",
-    "test": "node --require ./test/isolate.cjs --test --test-timeout=600000 test/engine.test.cjs test/chain.test.cjs test/batch.test.cjs test/realized.test.cjs test/execution.test.cjs test/sync.test.cjs test/agents.test.cjs test/deploy.test.cjs test/payout.test.cjs test/device.test.cjs test/console.test.cjs test/setup.test.cjs test/engine-service.test.cjs test/autopilot.test.cjs",
+    "test": "node --require ./test/isolate.cjs --test --test-timeout=600000 test/engine.test.cjs test/chain.test.cjs test/batch.test.cjs test/realized.test.cjs test/execution.test.cjs test/sync.test.cjs test/agents.test.cjs test/deploy.test.cjs test/payout.test.cjs test/device.test.cjs test/console.test.cjs test/setup.test.cjs test/engine-service.test.cjs test/autopilot.test.cjs test/purposes.test.cjs",
     "devchain": "node test/devchain.cjs"
   },
   "dependencies": {

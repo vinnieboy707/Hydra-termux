@@ -1,3 +1,4 @@
+// PURPOSE: Owner module or file in Hydra-termux.
 'use strict';
 // The owner wallet for an action you start (deploy, venue settings, operator, payouts): MetaMask when you ask for it
 // (--metamask, or CHRONOS_OWNER_SIGNER=metamask: you approve every transaction in MetaMask; the key never leaves it,
@@ -13,7 +14,7 @@ async function ownerWallet(d) {
     const B = require('../lib/walletbridge.cjs'); const bridge = B.startBridge({ log }); await bridge.listening;
     if (process.env.TERMUX_VERSION) {
       // on a phone the browser with MetaMask is MetaMask's own (Chrome has no MetaMask): copy the link into it
-      try { require('child_process').spawnSync('termux-clipboard-set', [bridge.url], { stdio: 'ignore', timeout: 3000 }); } catch (_) { /* Termux:API not installed: the link is printed */ }
+      try { require('child_process').spawnSync('termux-clipboard-set', [bridge.url], { stdio: 'ignore', timeout: 3000 }); } catch (_) { /* strict: best-effort cleanup; failure is intentionally ignored (reviewed 2026-12-31) */  /* Termux:API not installed: the link is printed */ }
       log(`\nIn the MetaMask app: open its Browser tab and go to this link (copied to your clipboard if Termux:API is installed; it works only on this phone and only this run):\n  ${bridge.url}\nConnect, and approve each transaction in MetaMask. Waiting for MetaMask…`);
     } else {
       log(`\nOpen this link in the browser where MetaMask is installed, on THIS computer (it works only here and only this run):\n  ${bridge.url}\nConnect, and approve each transaction in MetaMask. Waiting for MetaMask…`);

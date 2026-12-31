@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+// PURPOSE: Test file that checks Chain Mocks for Hydra-termux.
 pragma solidity ^0.8.24;
 // TEST-ONLY mocks that expose the same function signatures the scanner calls on Aave, Uniswap V3 and Uniswap-V2-style venues.
 

@@ -1,3 +1,4 @@
+// PURPOSE: Test file that checks keyagent.test for Hydra-termux.
 'use strict';
 // Your executor key on this phone (2.9.11): the encrypted keystore, the key agent (a real detached process started
 // exactly as `chronos executor unlock` starts it, passphrase over a pipe), its signing policy, and the live executor

@@ -1,4 +1,5 @@
 #!/bin/sh
+# PURPOSE: Chronos in one command, on any device you approve.
 # Chronos in one command, on any device you approve:
 #   sh -c "$(curl -fsSL https://qpjbikkfkpzywyzanrgv.supabase.co/functions/v1/release)"
 # 1. this device makes its own key and asks to join; you approve its pairing code in your portal → Devices

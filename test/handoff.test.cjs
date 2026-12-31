@@ -1,3 +1,4 @@
+// PURPOSE: Test file that checks handoff.test for Hydra-termux.
 'use strict';
 // The executor hand-off: the cloud engine offers the address it derived from its KMS key; this phone saves it
 // (chronos executor, chronos mainnet) with nothing copied by hand. Only well-formed offers are used, the newest wins,

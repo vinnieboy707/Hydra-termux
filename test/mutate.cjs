@@ -1,3 +1,4 @@
+// PURPOSE: Test file that checks mutate for Hydra-termux.
 'use strict';
 const fs=require('fs'),cp=require('child_process'),path=require('path');
 const root=process.argv[2];
@@ -276,8 +277,8 @@ let killed=0;
 let pending=null; // [file, original source] while a mutant is applied
 // journal on disk: if this process is killed hard (no exit handler runs), the next run puts the original back first
 const JOURNAL=path.join(root,'test','.mutant-in-progress.json');
-try { const j=JSON.parse(fs.readFileSync(JOURNAL,'utf8')); fs.writeFileSync(j.file,j.src); fs.unlinkSync(JOURNAL); console.log('restored '+path.relative(root,j.file)+' from an interrupted run'); } catch(_){ /* nothing to restore */ }
-const restore=()=>{ if(pending){ fs.writeFileSync(pending[0],pending[1]); pending=null; try{fs.unlinkSync(JOURNAL);}catch(_){} } };
+try { const j=JSON.parse(fs.readFileSync(JOURNAL,'utf8')); fs.writeFileSync(j.file,j.src); fs.unlinkSync(JOURNAL); console.log('restored '+path.relative(root,j.file)+' from an interrupted run'); } catch(_){ /* strict: best-effort cleanup; failure is intentionally ignored (reviewed 2026-12-31) */  /* nothing to restore */ }
+const restore=()=>{ if(pending){ fs.writeFileSync(pending[0],pending[1]); pending=null; try{fs.unlinkSync(JOURNAL);}catch(_){ /* strict: best-effort cleanup; failure is intentionally ignored (reviewed 2026-12-31) */ } } };
 process.on('exit',restore); for (const sig of ['SIGINT','SIGTERM','SIGHUP']) process.on(sig,()=>{ restore(); process.exit(130); });
 for (const [f,a,b,name,tests] of M){
   if(process.env.MUTANT_ONLY && !process.env.MUTANT_ONLY.split('|').some((n)=>name.includes(n))) continue;

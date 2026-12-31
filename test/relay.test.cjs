@@ -1,3 +1,4 @@
+// PURPOSE: Test file that checks relay.test for Hydra-termux.
 'use strict';
 // The price-move relay: the publisher batches moved pools into pool_moves rows (at most every 2 s, 500 pools a row),
 // the listener joins the Realtime topic, takes pools from both broadcast shapes, caps them per minute and reconnects.

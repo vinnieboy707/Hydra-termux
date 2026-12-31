@@ -1,3 +1,4 @@
+// PURPOSE: Executorkey module or file in Hydra-termux.
 'use strict';
 // `chronos executor import | unlock | lock | status` (2.9.11): your own operator key signs trades on this phone.
 //   import  the key, typed hidden here (never in chat, never in .env), kept only in the encrypted keystore

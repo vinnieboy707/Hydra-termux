@@ -1,4 +1,5 @@
 #!/bin/sh
+# PURPOSE: Laptop, all in one: install this Chronos build, keep the engine running all the time (starts at boot, restarts if it.
 # Laptop, all in one: install this Chronos build, keep the engine running all the time (starts at boot, restarts if it
 # stops, keeps running while you are logged out), and join the synced workspace.
 #   sh sync/laptop-setup.sh

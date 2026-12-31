@@ -1,3 +1,4 @@
+// PURPOSE: Tune module or file in Hydra-termux.
 'use strict';
 // chronos tune small-trades | undo (2.9.19): research change #1 (2026-11-26), as one decision you approve.
 // The winners on Arbitrum trade $5–$200 and keep cents; Chronos started at $200, screened at $1,000 and wanted $0.35,

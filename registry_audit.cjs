@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// PURPOSE: Registry audit module or file in Hydra-termux.
 'use strict';
 // Checks every pool in your src/registry.ts against the chain: is it really the exchange, pair and fee tier it claims?
 // The checks themselves live in lib/audit.cjs (one implementation for this command, autopilot and the System tab).

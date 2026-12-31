@@ -1,3 +1,4 @@
+// PURPOSE: Test file that checks mirror.test for Hydra-termux.
 'use strict';
 // Every failure mirrored: a failed route's opposite direction (quoted in the same scan) is paired with it; a mirror
 // that cleared every rule is a success (told once per 6 h, success webhook fired), a profitable mirror below the floor

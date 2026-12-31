@@ -1,3 +1,4 @@
+// PURPOSE: Research module or file in Hydra-termux.
 'use strict';
 // `chronos research [hours]`: the flash-loan arbitrage that actually landed on Arbitrum One recently, read through your
 // own node. Saved to data/research.json. Read-only: sends nothing, needs no key.

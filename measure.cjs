@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// PURPOSE: Measure module or file in Hydra-termux.
 'use strict';
 // Measurement run: scan for a fixed window, count distinct opportunity episodes (one per cycle), print GO / NO-GO.
 // Same session logic as the dashboard and the background engine. Read-only. The verdict is about whether a SHADOW

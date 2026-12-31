@@ -1,3 +1,4 @@
+// PURPOSE: Test file that checks setup.test for Hydra-termux.
 'use strict';
 // chronos setup and chronos set: key import, validation, hidden secret entry, and safe .env edits.
 const test = require('node:test');

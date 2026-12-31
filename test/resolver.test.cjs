@@ -1,3 +1,4 @@
+// PURPOSE: Test file that checks resolver.test for Hydra-termux.
 'use strict';
 // Incident resolver: researched resolutions in order, each verified, never repeated; the AI agent may only pick
 // allowlisted, untried actions; exhausted or recurring problems escalate to you; error log lines open incidents; the

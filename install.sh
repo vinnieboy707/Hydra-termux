@@ -1,4 +1,5 @@
 #!/bin/sh
+# PURPOSE: Chronos console installer for Termux (also works on Linux/macOS). Offline: the one runtime library (ethers and.
 # Chronos console installer for Termux (also works on Linux/macOS). Offline: the one runtime library (ethers and
 # its dependencies) ships inside this archive as vendor/deps.tgz and is checked against the seal before it is
 # unpacked, so no network and no npm are needed. Your .env is only changed by autopilot/setup, with a backup first

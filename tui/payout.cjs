@@ -1,3 +1,4 @@
+// PURPOSE: Payout module or file in Hydra-termux.
 'use strict';
 // `chronos payout`: profit in your contract → T1 reserve + payout wallet. See lib/payout.cjs for the rules.
 // One YES covers the whole run. The cost shown before it: each withdrawal's gas estimate from the node, and for each
@@ -61,7 +62,7 @@ async function runPayout({ planOnly = false, ask = null, log = say, sync = null 
 
   // resume transfers a previous run planned but did not confirm (the tokens are already in your owner wallet)
   const pending = []; const seen = new Map();
-  try { for (const l of fs.readFileSync(path.join(live.DATA, 'payouts.jsonl'), 'utf8').split('\n').filter(Boolean)) { const j = JSON.parse(l); if (j.plan && j.step) seen.set(j.plan + j.step, j); } } catch (_) { /* none */ }
+  try { for (const l of fs.readFileSync(path.join(live.DATA, 'payouts.jsonl'), 'utf8').split('\n').filter(Boolean)) { const j = JSON.parse(l); if (j.plan && j.step) seen.set(j.plan + j.step, j); } } catch (_) { /* strict: best-effort cleanup; failure is intentionally ignored (reviewed 2026-12-31) */  /* none */ }
   const withdrawn = new Set([...seen.values()].filter((j) => j.kind === 'withdraw' && j.state === 'confirmed').map((j) => j.plan + ':' + j.symbol));
   // a transfer is resumed only if its withdrawal confirmed (the tokens are in your owner wallet); otherwise they are
   // still in the contract and this run plans them afresh

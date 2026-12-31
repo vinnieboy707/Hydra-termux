@@ -1,3 +1,4 @@
+// PURPOSE: Test file that checks liquidations.test for Hydra-termux.
 'use strict';
 // chronos liquidations (2.9.18): Aave V3 liquidations read through Etherscan API V2, measured, gated. Etherscan is
 // played by fakeEtherscan (logs, eth_call, head); its real counterpart is api.etherscan.io with your key on Arbitrum

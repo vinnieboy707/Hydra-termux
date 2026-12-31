@@ -1,0 +1,39 @@
+{
+ "repo": "Hydra-termux",
+ "rules": [
+  "purpose-header",
+  "no-any",
+  "no-ts-suppression",
+  "strict-config",
+  "no-empty-catch",
+  "no-secrets",
+  "dry-run-default",
+  "generated-blocks",
+  "policy-floor",
+  "active-referenced"
+ ],
+ "ruleDescriptions": {
+  "purpose-header": "Every source file has a PURPOSE line at the top (Chenzo rule: every file states its purpose).",
+  "no-any": "No TypeScript or JavaScript `any` type or cast that silences a diagnostic.",
+  "no-ts-suppression": "No `@ts-ignore` or `@ts-nocheck` comment.",
+  "strict-config": "Every tsconfig enables `compilerOptions.strict`.",
+  "no-empty-catch": "No empty `catch` or `except` block without a `strict: <reason>` record.",
+  "no-secrets": "No private key, token or hard-coded credential in a tracked file.",
+  "dry-run-default": "`DRY_RUN` never defaults to false in an example or config file.",
+  "generated-blocks": "Generated block markers are balanced in Markdown and HTML.",
+  "policy-floor": "`policy.json` keeps `minProfitOverGasUsd` at 0 when the field exists (m321).",
+  "active-referenced": "Every file listed active in docs/FILE_PURPOSES.md is referenced."
+ },
+ "excludePaths": [
+  "versions/",
+  "vendor/",
+  ".agents/"
+ ],
+ "secretAllowlist": [
+  {
+   "path": "test/providers.test.cjs",
+   "rule": "hardcoded-credential",
+   "reason": "synthetic mock GETBLOCK_API_KEY value in a unit test"
+  }
+ ]
+}

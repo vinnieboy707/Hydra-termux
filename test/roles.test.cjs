@@ -1,3 +1,4 @@
+// PURPOSE: Test file that checks roles.test for Hydra-termux.
 'use strict';
 // Device roles: the primary works, standbys back it up, exactly one device sends, a silent primary is replaced by
 // exactly one standby and gets its job back when it reports again. Real counterpart: the engines' own heartbeats in

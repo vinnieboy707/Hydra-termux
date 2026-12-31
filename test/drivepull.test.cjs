@@ -1,3 +1,4 @@
+// PURPOSE: Test file that checks drivepull.test for Hydra-termux.
 'use strict';
 // The Drive key pull (2.9.12): rclone's error is explained in words with its fix instead of "error"; harmless problems
 // are not failures; a top-level .env is matched; one folder can be set instead of listing your whole Drive. rclone is

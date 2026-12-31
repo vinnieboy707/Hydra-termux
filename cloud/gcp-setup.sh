@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# PURPOSE: Chronos on Google Cloud in one script. Run it in Google Cloud Shell (shell.cloud.google.com), which is already.
 # Chronos on Google Cloud in one script. Run it in Google Cloud Shell (shell.cloud.google.com), which is already
 # signed in to your account:
 #   1. On your phone: chronos cloud-pack   (writes chronos-settings.env: your settings, no secrets)

@@ -1,3 +1,4 @@
+// PURPOSE: Test file that checks device.test for Hydra-termux.
 'use strict';
 // This device's key and private-release downloads (a local stand-in plays the release function; test only).
 const test = require('node:test');

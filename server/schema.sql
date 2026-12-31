@@ -1,3 +1,4 @@
+-- PURPOSE: Chronos database schema (Supabase project qpjbikkfkpzywyzanrgv), read from the live database on 2026-11-24.
 -- Chronos database schema (Supabase project qpjbikkfkpzywyzanrgv), read from the live database on 2026-11-24.
 -- Recreates an empty project exactly: functions, tables with their checks, indexes, row-level security, policies,
 -- grants, the owner trigger and the private releases bucket. The server functions that use it are in

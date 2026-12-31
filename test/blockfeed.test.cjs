@@ -1,3 +1,4 @@
+// PURPOSE: Test file that checks blockfeed.test for Hydra-termux.
 'use strict';
 // Websocket block feed against a real websocket node (a local chain on chain id 42161 serving ws://), plus a wrong-chain
 // feed and a dropped connection. Nothing here touches mainnet.

@@ -1,3 +1,4 @@
+// PURPOSE: Test file that checks settingswatch.test for Hydra-termux.
 'use strict';
 // The synced workspace: a .env changed on another device is applied once, after it settles; identical rewrites and
 // broken files are not applied. And the profit floor: your minimum, or FLOOR_GAS_MULT × the route's own gas.

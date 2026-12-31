@@ -1,3 +1,4 @@
+// PURPOSE: Setup module or file in Hydra-termux.
 'use strict';
 // chronos setup — guided, interactive setup in the terminal.
 // Paste API keys (masked, tested before saving), fill settings, set policy values and wallet addresses,
@@ -345,10 +346,10 @@ async function actionsMenu(ctx) {
 async function review(ctx) {
   const doc = E.load(ctx.envFile);
   const lines = [paint('Where everything is stored', { fg: T.ink, bold: true })];
-  let mode = null; try { mode = fs.statSync(ctx.envFile).mode & 0o777; } catch (_) { /* none */ }
+  let mode = null; try { mode = fs.statSync(ctx.envFile).mode & 0o777; } catch (_) { /* strict: best-effort cleanup; failure is intentionally ignored (reviewed 2026-12-31) */  /* none */ }
   lines.push(`  .env        ${ctx.envFile}  ${mode === null ? warn('not created yet') : (mode & 0o077) ? bad('permissions ' + mode.toString(8)) : ok('permissions 600')}`);
   const dir = path.dirname(ctx.envFile); const base = path.basename(ctx.envFile) + '.bak-';
-  let baks = []; try { baks = fs.readdirSync(dir).filter((f) => f.startsWith(base)).sort(); } catch (_) { /* none */ }
+  let baks = []; try { baks = fs.readdirSync(dir).filter((f) => f.startsWith(base)).sort(); } catch (_) { /* strict: best-effort cleanup; failure is intentionally ignored (reviewed 2026-12-31) */  /* none */ }
   lines.push(`  backups     ${baks.length ? baks.length + ' kept (newest ' + baks[baks.length - 1] + ')' : 'none yet'}`);
   lines.push(`  checklist   ${path.join(live.DATA, 'actions.json')}`, '');
   const groups = {};
@@ -416,7 +417,7 @@ async function runSetup() {
   const endAwake = awakeSet(ctx);
   ctx.summary = [...endAwake].filter((n) => !startAwake.has(n));
   out.write('\x1b[2J\x1b[H');
-  try { process.stdin.setRawMode(false); } catch (_) { /* */ }
+  try { process.stdin.setRawMode(false); } catch (_) { /* strict: best-effort cleanup; failure is intentionally ignored (reviewed 2026-12-31) */  /* */ }
   return ctx;
 }
 

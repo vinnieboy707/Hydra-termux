@@ -1,3 +1,4 @@
+// PURPOSE: Test file that checks team.test for Hydra-termux.
 'use strict';
 // The VP's standing team: seven agents, triggers on real state, allowlisted skills, a report each cycle, the VP's
 // feedback (effective / back off / take over). Real counterpart: every skill is an action of the engine's incident

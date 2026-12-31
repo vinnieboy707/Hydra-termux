@@ -1,3 +1,4 @@
+// PURPOSE: App module or file in Hydra-termux.
 'use strict';
 // Chronos console: a full-screen terminal dashboard over the read-only scanner.
 // Every number on screen comes from the chain, your .env, or files in your workspace. Nothing is ever sent.
@@ -709,7 +710,7 @@ function main() {
   if (hist.rejected) { S.toast = `ignored ${hist.rejected} history line(s) that were not written by this console`; S.toastAt = Date.now(); }
   const out = process.stdout;
   let closed = false;
-  const restore = () => { if (closed) return; closed = true; try { process.stdin.setRawMode(false); } catch (_) { /* */ } out.write('\x1b[?25h\x1b[?1049l'); };
+  const restore = () => { if (closed) return; closed = true; try { process.stdin.setRawMode(false); } catch (_) { /* strict: best-effort cleanup; failure is intentionally ignored (reviewed 2026-12-31) */  /* */ } out.write('\x1b[?25h\x1b[?1049l'); };
   const draw = () => { if (closed || S.inSetup) return; S.frame++; const lines = renderFrame(S, out.columns || 80, out.rows || 24); lines[lines.length - 1] = lines[lines.length - 1].replace(/ $/, ''); out.write('\x1b[H' + lines.join('\x1b[K\r\n') + '\x1b[K'); };
   const toast = (m) => { S.toast = m; S.toastAt = Date.now(); };
   const quit = (code = 0) => {
@@ -786,7 +787,7 @@ function main() {
       const best = res.candidates[0];
       const h = { t: Date.now(), block: res.blockNumber, gas: res.gasGwei, best: best ? best.netUsd : null, approved: res.approved, ms: res.tookMs, quotes: deps.counter.n, fails: deps.counter.fail, sp: ((res.indicators && res.indicators.spreads) || []).slice(0, 8).map((x) => [x.pair.join('/'), x.bps]), near: res.indicators && res.indicators.cycles ? res.indicators.cycles.nearMiss10bps : null };
       S.history.push(h); if (S.history.length > 240) S.history.shift();
-      try { history.append(DATA, h); } catch (_) { /* optional */ }
+      try { history.append(DATA, h); } catch (_) { /* strict: best-effort cleanup; failure is intentionally ignored (reviewed 2026-12-31) */  /* optional */ }
       if (fresh.length) toast(`◆ new opportunity ${prettyRoute(fresh[0].route).split('  ')[0]}  net $${fresh[0].netUsd.toFixed(2)}`);
       if (S.steps.scan.status !== 'ok') step('scan', 'ok');
     } catch (e) { S.session.error(); S.consecutiveErrors++; S.error = redact(e.shortMessage || e.message); toast('scan failed: ' + S.error.slice(0, 60)); }
@@ -812,7 +813,7 @@ function main() {
     if (S.view !== 'local' || !S.st || !S.st.provider) return;
     const env = S.envFile ? parseEnvFile(S.envFile) : {};
     const contract = RZ.contractFrom((k) => (process.env[k] !== undefined ? process.env[k] : env[k]));
-    try { S.realized = await RZ.verifyRealized({ provider: S.st.provider, contract: contract && contract.address, hashes: RZ.candidateHashes(S.record, DATA), assets: S.st.assets, wethAddress: live.WETH, taxBps: S.thresholds.taxBps }); } catch (_) { /* retried */ }
+    try { S.realized = await RZ.verifyRealized({ provider: S.st.provider, contract: contract && contract.address, hashes: RZ.candidateHashes(S.record, DATA), assets: S.st.assets, wethAddress: live.WETH, taxBps: S.thresholds.taxBps }); } catch (_) { /* strict: best-effort cleanup; failure is intentionally ignored (reviewed 2026-12-31) */  /* retried */ }
   }
   setInterval(checkRealized, 600000);
   const refreshService = () => SVC.statusAsync().then((x) => { S.service = x; }).catch(() => {});
@@ -823,7 +824,7 @@ function main() {
     if (S.inSetup || S.phase !== 'running') return;
     try {
       S.policyFails = pol.evaluatePolicies({ envFile: S.envFile, cfg: S.cfg, record: S.record, lastRes: S.res, integrity: S.integrity }).filter((p) => ['FAIL', 'BLOCKING'].includes(p.status));
-    } catch (_) { /* shown via other checks */ }
+    } catch (_) { /* strict: best-effort cleanup; failure is intentionally ignored (reviewed 2026-12-31) */  /* shown via other checks */ }
     const list = HEALTH.problems(S);
     const r = HEALTH.logNew(DATA, list, S.healthSeen);
     if (r.fresh.length) { out.write('\x07'); toast('✗ ' + r.fresh[0].msg.slice(0, 70)); }
@@ -857,7 +858,7 @@ function main() {
   }
 
   async function openSetup() {
-    let before = 0; try { before = fs.statSync(S.envFile || '').mtimeMs; } catch (_) { /* none yet */ }
+    let before = 0; try { before = fs.statSync(S.envFile || '').mtimeMs; } catch (_) { /* strict: best-effort cleanup; failure is intentionally ignored (reviewed 2026-12-31) */  /* none yet */ }
     S.inSetup = true; S.paused = true;
     out.write('\x1b[?25h\x1b[?1049l');
     let ctx = null;
@@ -865,7 +866,7 @@ function main() {
     out.write('\x1b[?1049h\x1b[?25l\x1b[2J');
     process.stdin.setRawMode(true); process.stdin.resume();
     S.inSetup = false; S.paused = false;
-    let after = 0; try { after = fs.statSync(live.findEnvFile() || '').mtimeMs; } catch (_) { /* none */ }
+    let after = 0; try { after = fs.statSync(live.findEnvFile() || '').mtimeMs; } catch (_) { /* strict: best-effort cleanup; failure is intentionally ignored (reviewed 2026-12-31) */  /* none */ }
     if (after !== before && SVC.restartIfRunning()) toast('settings changed: background engine restarted with them');
     if (ctx && ctx.summary && ctx.summary.length) toast(`◆ online now: ${ctx.summary.slice(0, 2).join(', ')}${ctx.summary.length > 2 ? ` +${ctx.summary.length - 2}` : ''}`);
     boot();

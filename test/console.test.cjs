@@ -1,3 +1,4 @@
+// PURPOSE: Test file that checks console.test for Hydra-termux.
 'use strict';
 // Console rendering + policy checks. Synthetic state is used ONLY inside these tests.
 const test = require('node:test');

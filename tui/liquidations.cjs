@@ -1,3 +1,4 @@
+// PURPOSE: Liquidations module or file in Hydra-termux.
 'use strict';
 // chronos liquidations [days] [--arbitrum|--base]: the read-only measurement in lib/liquidations.cjs, printed in
 // words and saved to data/research/liquidations-<date>.json. Nothing is sent; no money moves.

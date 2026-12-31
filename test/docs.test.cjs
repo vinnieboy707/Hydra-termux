@@ -1,3 +1,4 @@
+// PURPOSE: Test file that checks docs.test for Hydra-termux.
 'use strict';
 // Documentation matches the code: every generated section is current, every module says what it is for, the changelog
 // covers this version, and every test file is run. A stale doc fails the suite (and packaging).

@@ -1,3 +1,4 @@
+// PURPOSE: Assist module or file in Hydra-termux.
 'use strict';
 // `chronos assist ["question"]`: the help agent on the command line. Checks this device and its engine, lists every
 // problem with what Chronos already does about it and what only you can do, answers a question from the

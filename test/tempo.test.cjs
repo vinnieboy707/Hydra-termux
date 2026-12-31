@@ -1,3 +1,4 @@
+// PURPOSE: Test file that checks tempo.test for Hydra-termux.
 'use strict';
 // Tempo: up when a scan measures something to win, down after quiet scans, inside every limit. Real counterpart: the
 // scan results it reads are the engine's own real scans (test/cycles.test.cjs, chronos verify-real real-quote).

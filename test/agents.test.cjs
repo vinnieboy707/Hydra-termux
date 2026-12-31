@@ -1,3 +1,4 @@
+// PURPOSE: Test file that checks agents.test for Hydra-termux.
 'use strict';
 // Agents inside the engine: watchdog restarts, tuner proposals through approvals, and changes applied only within policy.
 const test = require('node:test');

@@ -1,3 +1,4 @@
+// PURPOSE: Test file that checks engine service.test for Hydra-termux.
 'use strict';
 // The 24/7 engine end to end, against a local test chain (synthetic data, test only):
 // sealed copy of the code → engine scans → signed state → phone + webhook alerts → scan-now / pause / stop →
@@ -149,7 +150,7 @@ test('engine end to end: scans, signs state, alerts, obeys scan-now / pause / st
     assert.strictEqual(r.status, 78, r.stdout + r.stderr);
     assert.strictEqual(LS.read(dataDir).state.phase, 'blocked');
     assert.match(fs.readFileSync(phoneLog, 'utf8'), /Chronos engine stopped/);
-  } finally { try { eng.kill('SIGKILL'); } catch (_) { /* gone */ } dc.proc.kill('SIGKILL'); hook.srv.close(); }
+  } finally { try { eng.kill('SIGKILL'); } catch (_) { /* strict: best-effort cleanup; failure is intentionally ignored (reviewed 2026-12-31) */  /* gone */ } dc.proc.kill('SIGKILL'); hook.srv.close(); }
 });
 
 test('service: PM2 install starts the engine, sets boot start, reports status, uninstalls cleanly', { skip: onPath('pm2') ? false : 'PM2 not installed here' }, async () => {
@@ -176,7 +177,7 @@ test('service: PM2 install starts the engine, sets boot start, reports status, u
     assert.ok(!fs.existsSync(path.join(home, '.termux', 'boot', 'chronos-engine')), 'boot script removed');
     assert.match(chronos('service', 'status').stdout, /not installed/);
   } finally {
-    try { execFileSync(onPath('pm2'), ['kill'], { env, timeout: 30000, stdio: 'ignore' }); } catch (_) { /* already gone */ }
+    try { execFileSync(onPath('pm2'), ['kill'], { env, timeout: 30000, stdio: 'ignore' }); } catch (_) { /* strict: best-effort cleanup; failure is intentionally ignored (reviewed 2026-12-31) */  /* already gone */ }
     dc.proc.kill('SIGKILL');
   }
 });

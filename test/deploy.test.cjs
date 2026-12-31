@@ -1,3 +1,4 @@
+// PURPOSE: Test file that checks deploy.test for Hydra-termux.
 'use strict';
 // chronos deploy, end to end on a local test chain (synthetic chain, test only): the real `chronos deploy` code path
 // with your real contract artifact, driven by scripted answers instead of a keyboard. The two keys below are

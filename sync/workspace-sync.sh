@@ -1,4 +1,5 @@
 #!/bin/sh
+# PURPOSE: One workspace on every device: ~/workspaces/chronos-master-workspace (your .env, docs, notes, code you work on) is.
 # One workspace on every device: ~/workspaces/chronos-master-workspace (your .env, docs, notes, code you work on) is
 # kept identical on your laptop and both phones by Syncthing, device to device, encrypted, with no cloud copy.
 # A change on one device reaches the others in seconds; the engine on each device notices a changed .env, checks it

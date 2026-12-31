@@ -1,3 +1,4 @@
+// PURPOSE: Test file that checks realcheck.test for Hydra-termux.
 'use strict';
 // Every stand-in has a real counterpart (test/counterparts.json → lib/realcheck.cjs), the contract v2 probe works
 // end to end on the stand-ins (so a failure on Arbitrum One means the real protocol differs, not that the probe is

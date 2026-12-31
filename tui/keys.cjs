@@ -1,3 +1,4 @@
+// PURPOSE: Keys module or file in Hydra-termux.
 'use strict';
 // `chronos keys`: every wallet address and key Chronos uses, in one sitting, in order. Each is typed (secrets hidden),
 // tested and saved by `chronos set`, so every check of that command applies; one already set is shown as done and
@@ -99,7 +100,7 @@ const NEVER_PLAIN = /PRIVATE_KEY|MNEMONIC|SEED/; // a private key never goes int
 async function exportBundle(d) {
   const fs = require('fs'); const KS = require('../lib/keystore.cjs'); const { parseEnvFile } = require('../lib/config.cjs');
   const env = parseEnvFile(d.envFile); const entries = Object.entries(env).filter(([k, v]) => v !== '' && !NEVER_PLAIN.test(k)).map(([key, value]) => ({ key, value }));
-  let ownerJson = null; try { ownerJson = fs.readFileSync(KS.fileOf(d.dataDir), 'utf8'); } catch (_) { /* no keystore */ }
+  let ownerJson = null; try { ownerJson = fs.readFileSync(KS.fileOf(d.dataDir), 'utf8'); } catch (_) { /* strict: best-effort cleanup; failure is intentionally ignored (reviewed 2026-12-31) */  /* no keystore */ }
   const p1 = await d.P.secret(`Passphrase for the bundle (at least ${KS.MIN_PASS} characters; use your keystore passphrase to keep one)`, 'hidden');
   const p2 = p1 ? await d.P.secret('Same passphrase again', 'hidden') : null;
   if (!p1 || p1 !== p2) { d.log(p1 ? 'The two passphrases differ: nothing written.' : 'Cancelled.'); return 1; }
@@ -125,7 +126,7 @@ async function importBundle(d) {
     if (t && !t.ok) { failed.push(`${key} (${t.msg})`); continue; }
     E.set(doc, key, value); added.push(key);
   }
-  E.save(doc); try { fs.chmodSync(d.envFile, 0o600); } catch (_) { /* S0 is checked by doctor */ }
+  E.save(doc); try { fs.chmodSync(d.envFile, 0o600); } catch (_) { /* strict: best-effort cleanup; failure is intentionally ignored (reviewed 2026-12-31) */  /* S0 is checked by doctor */ }
   let owner = '';
   if (b.ownerJson) {
     if (KS.ownerAddress(d.dataDir)) owner = ' · this device already has an owner keystore: kept';

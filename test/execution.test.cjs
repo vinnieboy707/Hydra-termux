@@ -1,3 +1,4 @@
+// PURPOSE: Test file that checks execution.test for Hydra-termux.
 'use strict';
 // Shadow test → automatic live execution, end to end, with your real ChronosFlashArb bytecode on a local chain and a
 // stand-in for Cloud KMS that signs exactly the way KMS does (DER, sometimes high-s). TEST-ONLY key below; the real

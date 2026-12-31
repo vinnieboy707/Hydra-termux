@@ -1,3 +1,4 @@
+// PURPOSE: Test file that checks watchdog.test for Hydra-termux.
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert');

@@ -1,3 +1,4 @@
+// PURPOSE: Test file that checks assist.test for Hydra-termux.
 'use strict';
 // The help agent and the pre-coded resolutions: every problem the agent can find has a guide entry and a remedy; crash
 // loops put the engine in safe mode and it leaves safe mode after running cleanly; repeated scan failures re-initialise,

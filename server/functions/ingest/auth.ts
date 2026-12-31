@@ -1,3 +1,4 @@
+// PURPOSE: Engine -> cloud calls are signed by an APPROVED device: Ed25519 over `${ts}.${body}` (x-device-pub, x-chronos-ts,.
 import { createClient } from 'npm:@supabase/supabase-js@2.45.4';
 // Engine -> cloud calls are signed by an APPROVED device: Ed25519 over `${ts}.${body}` (x-device-pub, x-chronos-ts,
 // x-chronos-sig), 60-second window. There is no shared secret: a device you have not approved, or have revoked, is

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// PURPOSE: Scan module or file in Hydra-termux.
 'use strict';
 // One read-only scan: real on-chain quotes, real Aave premium, real oracle prices. Sends nothing.
 const fs = require('fs');

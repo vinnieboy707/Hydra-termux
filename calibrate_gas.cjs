@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// PURPOSE: Calibrate gas module or file in Hydra-termux.
 'use strict';
 // Turns your real confirmed transactions into measured gas numbers. Usage: node calibrate_gas.cjs 0xHASH [0xHASH ...]
 const path = require('path');

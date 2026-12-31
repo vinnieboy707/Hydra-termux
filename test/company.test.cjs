@@ -1,3 +1,4 @@
+// PURPOSE: Test file that checks company.test for Hydra-termux.
 'use strict';
 // The company: departments report from real state; the VP runs experiments toward profit one at a time, verifies each
 // and reverts what hurt, never repeats one, respects its authority (full until the first profit, then limits only) and

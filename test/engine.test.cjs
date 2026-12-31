@@ -1,3 +1,4 @@
+// PURPOSE: Test file that checks engine.test for Hydra-termux.
 'use strict';
 // Engine math and decisions: flash premium, sizing, guardrails, run parameters, and the synthetic-pool scan pipeline.
 const test = require('node:test');

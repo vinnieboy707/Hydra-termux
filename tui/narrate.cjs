@@ -1,3 +1,4 @@
+// PURPOSE: Narrate module or file in Hydra-termux.
 'use strict';
 // chronos narrate (2.9.17): reads the engine's live commentary aloud, as it happens.
 //   space or p  pause / resume (the line that was cut off is read again from its start)

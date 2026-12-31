@@ -1,3 +1,4 @@
+// PURPOSE: Test file that checks releasegate.test for Hydra-termux.
 'use strict';
 // The release gate runs every check in a fixed order and never reports a skipped check as passed; the server record
 // matches the functions and schema being shipped. Real counterpart: the deployed functions themselves (portal-backend

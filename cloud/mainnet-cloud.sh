@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# PURPOSE: The Google Cloud half of `chronos mainnet`, in one command in Cloud Shell (shell.cloud.google.com, already signed in).
 # The Google Cloud half of `chronos mainnet`, in one command in Cloud Shell (shell.cloud.google.com, already signed in):
 #   1. gcp-setup.sh: the HSM executor key (Cloud KMS), its locked-down service account, your secrets in Secret
 #      Manager (typed hidden), and the cloud engine VM. Prints your executor address and KMS key name.

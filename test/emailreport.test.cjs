@@ -1,3 +1,4 @@
+// PURPOSE: Test file that checks emailreport.test for Hydra-termux.
 'use strict';
 // The daily report email (2.9.12): steps left from today to $100,000, the road with who acts, the profit ladder with
 // what you keep after the 30% tax reserve, needs-you with commands, buttons to your portal. HTML for every mail

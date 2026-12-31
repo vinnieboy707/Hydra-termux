@@ -1,3 +1,4 @@
+// PURPOSE: Test file that checks providers.test for Hydra-termux.
 'use strict';
 // Node providers: each plan's documented limits (Infura and SwiftNodes docs, sources in lib/providers.cjs and
 // docs/PROVIDERS.md) turned into what the engine does: which node scans, how often, which websocket feeds blocks and

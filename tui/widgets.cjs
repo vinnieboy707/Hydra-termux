@@ -1,3 +1,4 @@
+// PURPOSE: Widgets module or file in Hydra-termux.
 'use strict';
 // Dashboard building blocks: boxes, tables, bars, money and status chips drawn with the shared ANSI theme.
 const { T, paint, withBg, vlen, padEnd, padStart, center, truncate } = require('./ansi.cjs');
