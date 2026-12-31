@@ -59,6 +59,8 @@ exit 1
     env = { ...process.env, HOME: home, PATH: bin + path.delimiter + process.env.PATH, CHRONOS_DATA_DIR: path.join(tmp, 'data'),
       CHRONOS_AAVE_POOL: dc.env.CHRONOS_AAVE_POOL, CHRONOS_WETH: dc.env.CHRONOS_WETH, CHRONOS_VENUES_FILE: dc.env.CHRONOS_VENUES_FILE, CHRONOS_MULTICALL: dc.env.CHRONOS_MULTICALL };
     delete env.ENV_FILE; delete env.CHRONOS_WORKSPACE;
+    // hermetic: live provider keys in this shell must not leak into the test run
+    for (const k of Object.keys(env)) if (/^(ARB_RPC_URL|RPC_URL|BASE_RPC_URL|ARBITRUM_RPC_URL|ALCHEMY_RPC_URL|ARB_PRIVATE_RPC|ALCHEMY_API_KEY|INFURA_API_KEY|SWIFTNODES_API_KEY|GETBLOCK_API_KEY|DRPC_|ANKR_|CHAINSTACK_|GETBLOCK_|ARBITRUM_WSS_URL|ARB_WSS_URL|ALCHEMY_WSS_URL|BASE_WSS_URL|CHRONOS_WS|CHRONOS_SYNC_URL|CHRONOS_RELEASE_BASE)/.test(k)) delete env[k];
     const run = () => spawnSync(NODE, [path.join(copy, 'bin', 'chronos.cjs'), 'autopilot', '--no-service'], { env, cwd: tmp, encoding: 'utf8', timeout: 400000 });
 
     const r = run();
