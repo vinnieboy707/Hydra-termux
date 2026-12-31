@@ -435,7 +435,7 @@ def prepare(root: Path, cfg: dict):
     counts: Counter[str] = Counter()
     own_tokens: dict[str, set[str]] = {}
     for rel, text in texts.items():
-        if text is None or rel == INDEX_PATH:
+        if text is None or rel in (INDEX_PATH, CONFIG_PATH):
             continue
         if len(text) > 2_000_000:
             continue
