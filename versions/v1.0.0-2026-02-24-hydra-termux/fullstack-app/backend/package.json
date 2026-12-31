@@ -23,7 +23,7 @@
   "dependencies": {
     "@supabase/supabase-js": "^2.39.3",
     "async": "^3.2.5",
-    "axios": "^1.13.5",
+    "axios": "^1.22.0",
     "bcrypt": "^5.1.1",
     "bcryptjs": "^2.4.3",
     "body-parser": "^1.20.2",
@@ -44,7 +44,7 @@
     "express-validator": "^7.0.1",
     "helmet": "^7.1.0",
     "ioredis": "^5.3.2",
-    "joi": "^17.11.0",
+    "joi": "^17.13.9",
     "json2csv": "^5.0.7",
     "jsonwebtoken": "^9.0.2",
     "lodash": "^4.17.21",
@@ -69,7 +69,7 @@
     "validator": "^13.11.0",
     "winston": "^3.11.0",
     "winston-daily-rotate-file": "^4.7.1",
-    "ws": "^8.16.0",
+    "ws": "^8.23.4",
     "xml2js": "^0.6.2"
   },
   "devDependencies": {
