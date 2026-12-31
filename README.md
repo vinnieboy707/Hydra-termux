@@ -1,4 +1,10 @@
-# ◆ Chronos console
+# ◆ Chronos console (Hydra-termux)
+
+> **Purpose (plain words):** A self-running version of the Chronos flash-loan arbitrage console for Arbitrum One, built to run on a phone (Termux) or a small cloud machine: engine, terminal dashboard, shadow test of the contract call, autopilot installer and phone alerts. Keys are held by a cloud HSM or asked for once per run; no private key sits in this code.
+>
+> **Status, verified 2026-12-31:** **NOT READY (partial).** `npm ci` succeeds, but `npm test` fails: `test/autopilot.test.cjs` fails (the autopilot step that writes `OPENROUTER_API_KEY` does not match its expected value) and test files that use ganache warn that its µWS binary is not built for Node 24; an earlier full run timed out on `test/engine-service.test.cjs`. This was measured on Node 24.22.1.
+> **Needs:** rerun the suite on Node 22 (the version the repo targets) or fix the autopilot step, then a full green run. Kept out of the USB "works" folder.
+> **USB page:** https://vinnieboy707.github.io/chronos-docs/usb/out/INDEX.html
 
 <!-- GENERATED:nav -->
 **Project home** · [Docs home](docs/README.md) · [Company](docs/COMPANY.md) · [Architecture](docs/ARCHITECTURE.md) · [Configuration](docs/CONFIGURATION.md) · [Commands](docs/COMMANDS.md) · [Operations](docs/OPERATIONS.md) · [Security](docs/SECURITY.md) · [Testing](docs/TESTING.md) · [Releasing](docs/RELEASING.md) · [Server API](docs/API.md) · [Changelog](CHANGELOG.md)
