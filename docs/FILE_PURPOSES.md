@@ -173,7 +173,7 @@ Status key: active = referenced and used; unused = dead and archived under archi
 | `package.json` | JSON data or configuration for package in Hydra-termux. | active | used: referenced by the repository. |
 | `registry_audit.cjs` | Registry audit module or file in Hydra-termux. | duplicate | Duplicate of the same file in chronos-console: Hydra-termux carries an identical copy of the file. Canonical copy is chronos-console; Chenzo decides which repo is canonical. |
 | `scan.cjs` | Scan module or file in Hydra-termux. | active | used: referenced by the repository. |
-| `scripts/agents_rules.py` | Operator script that runs agents rules for Hydra-termux. | active | used: referenced by the repository. |
+| `scripts/agents_rules.py` | Check each repository against the machine-checkable rules in its root AGENTS.md and fail on any break. | active | used: referenced by the repository. |
 | `scripts/file_purposes.py` | Operator script that runs file purposes for Hydra-termux. | active | used: referenced by the repository. |
 | `server/DEPLOYED.json` | JSON data or configuration for DEPLOYED in Hydra-termux. | active | used: referenced by the repository. |
 | `server/functions/alerts/auth.ts` | Engine -> cloud calls are signed by an APPROVED device: Ed25519 over `${ts}.${body}` (x-device-pub, x-chronos-ts,. | active | used: referenced by the repository. |

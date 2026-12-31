@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# PURPOSE: Operator script that runs agents rules for Hydra-termux.
+# PURPOSE: Check each repository against the machine-checkable rules in its root AGENTS.md and fail on any break.
 """PURPOSE: Check each repository against the machine-checkable rules in its root AGENTS.md and fail on any break."""
 from __future__ import annotations
 
@@ -205,12 +205,51 @@ def strip_js_comments(text: str) -> str:
     return "".join(out)
 
 
+def blank_regex_literals(code: str) -> str:
+    out = list(code)
+    i, n = 0, len(code)
+    prev_sig = ""
+    while i < n:
+        c = code[i]
+        if c == "/" and i + 1 < n and code[i + 1] not in ("/", "*"):
+            if prev_sig == "" or prev_sig in "=(:,[!&|?{};+-*%^~<>":
+                j = i + 1
+                in_class = False
+                while j < n:
+                    ch = code[j]
+                    if ch == "\\":
+                        j += 2
+                        continue
+                    if ch == "[":
+                        in_class = True
+                    elif ch == "]":
+                        in_class = False
+                    elif ch == "/" and not in_class:
+                        j += 1
+                        while j < n and code[j].isalpha():
+                            j += 1
+                        break
+                    elif ch == "\n":
+                        break
+                    j += 1
+                for k in range(i, j):
+                    if out[k] != "\n":
+                        out[k] = " "
+                i = j
+                prev_sig = ")"
+                continue
+        if not c.isspace():
+            prev_sig = c
+        i += 1
+    return "".join(out)
+
+
 def line_of(text: str, pos: int) -> int:
     return text.count("\n", 0, pos) + 1
 
 
 def check_no_any(rel: str, text: str) -> list[tuple[int, str]]:
-    code = strip_js_comments(text)
+    code = blank_regex_literals(strip_js_comments(text))
     errs = []
     for m in re.finditer(r"(?::\s*any\b|\bas\s+any\b|<any>|\bany\[\])", code):
         ln = line_of(code, m.start())
@@ -270,17 +309,24 @@ def check_empty_except_py(rel: str, text: str) -> list[tuple[int, str]]:
             continue
         j = i + 1
         body = []
+        region = []
         while j < len(lines):
             nxt = lines[j]
-            if nxt.strip() == "" or nxt.strip().startswith("#"):
+            if nxt.strip() == "":
+                j += 1
+                continue
+            if nxt.strip().startswith("#"):
+                region.append(nxt)
                 j += 1
                 continue
             if len(nxt) - len(nxt.lstrip()) <= indent:
                 break
             body.append(nxt)
+            region.append(nxt)
             j += 1
-        if body and re.match(r"^\s*(pass|\.\.\.)\b", body[0]) and "strict:" not in body[0] and len(body) == 1:
-            errs.append((i + 1, "empty except block without `strict: <reason>`"))
+        if body and re.match(r"^\s*(pass|\.\.\.)\b", body[0]) and len(body) == 1:
+            if "strict:" not in "\n".join(region):
+                errs.append((i + 1, "empty except block without `strict: <reason>`"))
     return errs
 
 
@@ -313,7 +359,7 @@ def check_strict_configs(root: Path, files: list[str]) -> list[tuple[str, int, s
                         if bco.get("strict") is True:
                             strict = True
                     except Exception:
-                        pass  # strict: best-effort cleanup; failure is intentionally ignored (reviewed 2026-12-31)
+                        pass  # strict: a base tsconfig that cannot be parsed cannot set strict
         if strict is not True:
             errs.append((rel, 1, "compilerOptions.strict is not true"))
     return errs
